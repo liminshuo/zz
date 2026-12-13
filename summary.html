@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>综合诊断 · ZZCOMPRESSION_GEO</title>
+<style id="report">
+
+:root{--ink:#182230;--muted:#667085;--line:#e5eaf0;--bg:#eef2f6;--blue:#244b73;--blue2:#eaf1f8;--teal:#187a72;--amber:#a85b18;--red:#a33c35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.page-main .wrap{max-width:1280px;margin:30px auto;padding:0 22px 56px}.page-main .hero{background:linear-gradient(135deg,#152d46,#294f70);color:#fff;border-radius:18px;padding:42px 46px;position:relative;overflow:hidden;border-bottom:3px solid #7aa0c2}
+.page-main .kicker{font-size:12px;letter-spacing:2px;opacity:.78}.page-main .hero h1{font-size:34px;line-height:1.25;margin:14px 0}.page-main .hero p{max-width:820px;color:#e0e9f1;margin:12px 0 0}.page-main .chips{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin-top:22px}.page-main .chip{border:0;border-radius:0;padding:0;font-size:13px;line-height:1.5;color:#c8d6e4;background:transparent}.page-main .chip + .chip::before{content:"·";display:inline-block;margin:0 12px;color:#8fa3b8}
+.page-main section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 40px;margin-top:18px;box-shadow:0 5px 18px #1d29390a}
+.page-main h2{font-size:24px;line-height:32px;margin:0 0 24px;display:flex;align-items:center;gap:12px}
+.page-main h2 + table,.page-main h2 + table.overview{margin-top:0}.page-main h2 .n{font-size:12px;color:var(--blue);background:var(--blue2);padding:5px 9px;border-radius:6px;letter-spacing:1px}
+.page-main h3{font-size:14px;line-height:22px;margin:24px 0 8px}.page-main p{margin:8px 0}.page-main .lead{font-size:14px;font-weight:400;line-height:22px;color:#203b56;margin:8px 0 0}
+.page-main .lead + h3.part-title{margin-top:16px}.page-main .muted, .page-main .note{color:var(--muted);font-size:13px}.page-main .callout{border-left:4px solid var(--teal);background:#f0f7f6;padding:15px 18px;margin:18px 0;border-radius:0 8px 8px 0}
+.page-main .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.page-main .stat{background:#f7f9fb;border:1px solid var(--line);padding:16px;border-radius:10px}.page-main .stat b{font-size:26px;display:block;color:var(--blue)}.page-main .stat span{font-size:12px;color:var(--muted)}
+.page-main table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}.page-main th{background:#f1f5f8;color:#33475b;text-align:left;font-weight:650}.page-main th, .page-main td{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}.page-main tr:last-child td{border-bottom:0}
+.page-main table.overview{table-layout:fixed}.page-main table.overview col.c-no{width:64px}.page-main table.overview col.c-q{width:30%}.page-main table.overview col.c-dim{width:16%}.page-main table.overview col.c-status{width:108px}.page-main table.overview col.c-find{width:auto}.page-main table.overview th,.page-main table.overview td{padding:14px 16px;line-height:1.55}.page-main table.overview tbody td{height:76px}.page-main table.overview th.c-no,.page-main table.overview td.c-no{text-align:center;color:#667085;font-variant-numeric:tabular-nums}.page-main table.overview td.c-dim{color:#33475b}.page-main table.overview th.c-status,.page-main table.overview td.c-status{text-align:center}
+.page-main .tag{display:inline-block;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:650;white-space:nowrap}.page-main .high{background:#fff0ed;color:var(--red)}.page-main .mid{background:#fff5e8;color:var(--amber)}.page-main .good{background:#eaf6f3;color:var(--teal)}.page-main .neutral{background:#edf2f7;color:#526477}
+.page-main .bad{display:inline;background:#fff0ed;color:var(--red);padding:.1em .35em;border-radius:4px;font-weight:650}
+.page-main .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.page-main .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.page-main .panel{border:1px solid var(--line);border-radius:11px;padding:17px;background:#fff}.page-main .panel h3{margin:0 0 7px}.page-main .issue{padding:16px 0;border-bottom:1px solid var(--line)}.page-main .issue:last-child{border:0}.page-main .issue-title{font-weight:700;font-size:16px}.page-main .issue p{font-size:14px}
+.page-main .callout.warn{border-left-color:var(--amber);background:#fff8f0}
+.page-main h3.part-title,
+.page-main .block-split > h3.part-title{margin:24px 0 16px;font-size:14px;line-height:22px;font-weight:700;color:#1f3348}
+.page-main h2 + h3.part-title{margin-top:0}
+.page-main .block-split > h3.part-title{margin-top:0}
+.page-main .insight-card{border:0;border-radius:16px;padding:18px 20px;background:#fbfcfd;margin:0 0 4px}
+.page-main .path-card{border:0;border-radius:0;padding:0;background:transparent;margin:0}
+.page-main .insight-card .lead{margin:0 0 16px;font-size:16px;font-weight:700;line-height:24px}
+.page-main .insight-card .insight-list{margin:0;padding:0;list-style:none}
+.page-main .insight-card .insight-list li{position:relative;padding-left:14px;margin:0 0 6px;font-size:14px;line-height:1.7;color:#3d4f63}
+.page-main .insight-card .insight-list li:last-child{margin-bottom:0}
+.page-main .insight-card .insight-list li::before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;border-radius:50%;background:#98a2b3}
+.page-main .block-split{margin-top:24px;padding-top:0;border-top:0}
+.page-main .layer-caption{font-size:14px;color:#3d4f63;margin:0 0 16px;line-height:1.7}
+.page-main .layer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0}
+.page-main .layer{position:relative;border:0;border-radius:16px;padding:24px;background:#fbfcfd;display:flex;flex-direction:column;box-shadow:none}
+.page-main .layer .idx{font-size:12px;line-height:18px;letter-spacing:.08em;color:var(--blue);font-weight:700;margin:0 0 10px}
+.page-main .layer h3{margin:0 0 8px;font-size:16px;line-height:24px;font-weight:700;color:var(--blue)}
+.page-main .layer .aim{margin:0 0 12px;font-size:14px;line-height:22px;font-weight:650;color:#526477}
+.page-main .layer .desc{font-size:14px;line-height:22px;color:#5b6b7c;margin:0;padding-top:0;border-top:0}
+.page-main .part-lead{margin:0 0 14px;font-size:16px;font-weight:650;line-height:1.7;color:#3d4f63}
+.page-main .path-list{margin:0;padding:0;list-style:none;display:flex;align-items:stretch;border-radius:16px;overflow:hidden;background:#eaf3fa}
+.page-main .path-item{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;border:0;border-radius:0;padding:24px 40px 24px 28px;padding-bottom:24px;color:#1f3348}
+.page-main .path-item--1{z-index:3;background:#f7fbfe;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%);padding-left:24px}
+.page-main .path-item--2{z-index:2;margin-left:-20px;background:#eaf3fa;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%,24px 50%);padding-left:42px}
+.page-main .path-item--3{z-index:1;margin-left:-20px;background:#dceaf6;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,24px 50%);padding-left:42px;padding-right:24px}
+.page-main .path-item > .path-step,
+.page-main .path-item > .path-title,
+.page-main .path-item > .path-note,
+.page-main .path-item > .path-points{max-width:341px;width:100%;box-sizing:border-box}
+.page-main .path-item .path-step{display:block;margin:0 0 10px;padding:0;border-radius:0;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.08em;color:var(--blue);background:transparent}
+.page-main .path-item .path-title{margin:0 0 8px;font-size:16px;line-height:24px;font-weight:700;color:var(--blue)}
+.page-main .path-item .path-note{margin:0 0 24px;font-size:14px;line-height:22px;color:#526477}
+.page-main .path-item .path-points{margin:0;padding:0;border-top:0;list-style:none}
+.page-main .path-item .path-points li{position:relative;padding-left:12px;margin:0 0 10px;font-size:14px;line-height:22px;color:#5b6b7c}
+.page-main .path-item .path-points li:last-of-type{margin-bottom:0}
+.page-main .path-item .path-points li::before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:#7aa0c2}
+.page-main .path-item .path-points li b{display:block;margin:0 0 2px;font-size:14px;line-height:22px;font-weight:700;color:#3d4f63}
+.page-main .path-item .path-points li span{display:block;font-size:14px;line-height:22px;color:#5b6b7c}
+.page-main ol.actions{padding-left:22px}.page-main ol.actions li{padding:7px 0}
+.page-main .footer{text-align:center;color:#8793a1;font-size:12px;padding:28px 0 0}
+.page-main .pyramid-stage{margin:14px 0 0;padding:12px 16px;border-radius:10px;background:#f5f7fa;font-size:14px;line-height:22px;color:#33475b}
+.page-main .pyramid-stage b{color:#203b56;font-weight:700}
+.page-main .pyramid{display:flex;align-items:stretch;gap:14px;margin:14px 0 0;padding:4px 0 0}
+.page-main .pyramid-arrow{flex:0 0 28px;position:relative;display:flex;align-items:center;justify-content:center}
+.page-main .pyramid-arrow::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;margin-left:-1px;background:linear-gradient(180deg,rgba(47,155,122,.55) 0%,rgba(212,160,23,.55) 50%,rgba(196,91,82,.55) 100%);border-radius:2px}
+.page-main .pyramid-arrow::after{content:"";position:absolute;left:50%;bottom:2px;width:8px;height:8px;margin-left:-4px;border-right:2px solid rgba(196,91,82,.55);border-bottom:2px solid rgba(196,91,82,.55);transform:rotate(45deg)}
+.page-main .pyramid-arrow span{position:relative;z-index:1;writing-mode:vertical-rl;font-size:12px;line-height:18px;letter-spacing:.12em;font-weight:700;color:#667085;background:#fff;padding:10px 0}
+.page-main .pyramid-rows{flex:1;min-width:0;display:grid;grid-template-rows:repeat(4,minmax(96px,1fr));gap:0;min-height:420px}
+.page-main .pyramid-row{display:grid;grid-template-columns:240px minmax(0,1fr) 148px;align-items:stretch;min-height:0}
+.page-main .pyramid-wedge{display:flex;align-items:center;justify-content:flex-end;text-align:right;color:#fff;font-size:14px;line-height:20px;font-weight:700;padding:10px 14px 10px 20px;box-sizing:border-box}
+.page-main .pyramid-desc{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px 18px;color:#3d4f63}
+.page-main .pyramid-desc strong{display:block;font-size:14px;line-height:22px;font-weight:700;color:#203b56}
+.page-main .pyramid-desc span{display:block;font-size:14px;line-height:22px;color:#5b6b7c}
+.page-main .pyramid-status{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#fff;font-size:14px;line-height:20px;font-weight:700}
+.page-main .pyramid-row.is-t1 .pyramid-wedge{background:rgba(47,155,122,.72);clip-path:polygon(0 0,100% 0,100% 100%,12.5% 100%)}
+.page-main .pyramid-row.is-t1 .pyramid-desc{background:rgba(47,155,122,.08)}
+.page-main .pyramid-row.is-t1 .pyramid-status{background:rgba(47,155,122,.72)}
+.page-main .pyramid-row.is-t2 .pyramid-wedge{background:rgba(212,160,23,.72);clip-path:polygon(12.5% 0,100% 0,100% 100%,25% 100%)}
+.page-main .pyramid-row.is-t2 .pyramid-desc{background:rgba(212,160,23,.08)}
+.page-main .pyramid-row.is-t2 .pyramid-status{background:rgba(212,160,23,.72)}
+.page-main .pyramid-row.is-t3 .pyramid-wedge{background:rgba(216,137,79,.72);clip-path:polygon(25% 0,100% 0,100% 100%,37.5% 100%)}
+.page-main .pyramid-row.is-t3 .pyramid-desc{background:rgba(216,137,79,.08)}
+.page-main .pyramid-row.is-t3 .pyramid-status{background:rgba(216,137,79,.72)}
+.page-main .pyramid-row.is-t4 .pyramid-wedge{background:rgba(196,91,82,.72);clip-path:polygon(37.5% 0,100% 0,100% 100%,50% 100%)}
+.page-main .pyramid-row.is-t4 .pyramid-desc{background:rgba(196,91,82,.08)}
+.page-main .pyramid-row.is-t4 .pyramid-status{background:rgba(196,91,82,.72)}
+.page-main .scene-list{display:flex;flex-direction:column;gap:12px;margin:0}
+.page-main .part-title + .scene-list{margin-top:0}
+.page-main .scene-card{border-radius:16px;padding:20px 22px;background:#fbfcfd;border:1px solid #eef2f6;box-sizing:border-box}
+.page-main .scene-card.is-miss{background:linear-gradient(180deg,#fff7f5 0%,#fbfcfd 56%)}
+.page-main .scene-card.is-hit{background:linear-gradient(180deg,#f3faf7 0%,#fbfcfd 56%)}
+.page-main .scene-card .scene-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid #eef2f6}
+.page-main .scene-card .scene-label{font-size:12px;line-height:18px;letter-spacing:.04em;font-weight:700;color:#8793a1;margin:0 0 6px}
+.page-main .scene-card .scene-q{margin:0;font-size:16px;line-height:24px;font-weight:700;color:#203b56}
+.page-main .scene-card .scene-head .tag{flex:0 0 auto;white-space:normal;line-height:18px;padding:6px 10px;margin-top:2px}
+.page-main .scene-card .scene-body{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;align-items:start}
+.page-main .scene-card .scene-body > div{text-align:left}
+.page-main .scene-card .scene-k{font-size:14px;line-height:22px;font-weight:700;letter-spacing:.04em;color:#8793a1;margin:0 0 6px}
+.page-main .scene-card .scene-v{margin:0;font-size:14px;line-height:22px;color:#3d4f63}
+.page-main .loop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0}
+.page-main .loop-step{border-radius:16px;padding:20px 18px;background:#fbfcfd;display:flex;flex-direction:column}
+.page-main .loop-step .idx{font-size:12px;line-height:18px;letter-spacing:.08em;color:var(--blue);font-weight:700;margin:0 0 10px}
+.page-main .loop-step h4{margin:0 0 8px;font-size:15px;line-height:22px;font-weight:700;color:#203b56}
+.page-main .loop-step p{margin:0;font-size:13px;line-height:1.7;color:#5b6b7c}
+.page-main h2 + .lead{margin-top:0}
+.page-main .lead + table,.page-main .lead + .pyramid,.page-main .lead + .scene-list,.page-main .lead + .action-list{margin-top:18px}
+.page-main .deliver-note{margin:16px 0 0;font-size:13px;line-height:1.7;color:#5b6b7c}
+.page-main .action-list + .deliver-note{margin-top:18px}
+.page-main .infra-lead{margin:0 0 14px;font-size:14px;line-height:22px;color:#3d4f63}
+.page-main .infra-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+.page-main .infra-card{border-radius:14px;padding:18px 18px 16px;background:#fbfcfd;border:1px solid #eef2f6}
+.page-main .infra-card h4{margin:0 0 8px;font-size:15px;line-height:22px;font-weight:700;color:#203b56}
+.page-main .infra-card p{margin:0;font-size:13px;line-height:1.7;color:#5b6b7c}
+.page-main .infra-card p b{color:#33475b;font-weight:700}
+.page-main .struct-map{margin:0;border:1px solid #eef2f6;border-radius:16px;overflow:hidden;background:#fff}
+.page-main .part-title + .struct-map{margin-top:0}
+.page-main .struct-map table{width:100%;border-collapse:collapse;margin:0;font-size:14px}
+.page-main .struct-map th{background:#f1f5f8;color:#33475b;text-align:left;font-weight:650;padding:12px 16px;border-bottom:1px solid var(--line)}
+.page-main .struct-map td{padding:14px 16px;border-bottom:1px solid #eef2f6;vertical-align:top;line-height:22px;color:#3d4f63}
+.page-main .struct-map tr:last-child td{border-bottom:0}
+.page-main .struct-map .struct-step{font-weight:700;color:#203b56;white-space:nowrap}
+.page-main .struct-map .struct-layer{color:#5b6b7c}
+.page-main .struct-map .struct-items{margin:0;padding:0;list-style:none}
+.page-main .struct-map .struct-items li{margin:0 0 6px}
+.page-main .struct-map .struct-items li:last-child{margin-bottom:0}
+.page-main .struct-map .struct-infra{padding:16px 16px 18px;background:#f7f9fb;border-top:1px solid #eef2f6}
+.page-main .struct-map .struct-infra-title{margin:0 0 6px;font-size:13px;line-height:20px;font-weight:700;color:#203b56}
+.page-main .struct-map .struct-infra-desc{margin:0 0 12px;font-size:13px;line-height:20px;color:#5b6b7c}
+.page-main .struct-map .infra-grid{margin:0;gap:10px}
+.page-main .struct-map .infra-card{background:#fff;padding:14px 14px 12px}
+.page-main .action-list{display:flex;flex-direction:column;gap:12px;margin:0}
+.page-main .part-title + .action-list{margin-top:0}
+.page-main .action-card{border-radius:16px;padding:20px 22px;background:#fbfcfd;border:1px solid #eef2f6;box-sizing:border-box}
+.page-main .action-card.is-p0{background:linear-gradient(180deg,#fff7f5 0%,#fbfcfd 56%)}
+.page-main .action-card.is-p1{background:linear-gradient(180deg,#fff8f0 0%,#fbfcfd 56%)}
+.page-main .action-card .action-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid #eef2f6}
+.page-main .action-card .action-head > div{min-width:0;flex:1}
+.page-main .action-card .action-head .tag{flex:0 0 auto;white-space:nowrap;line-height:18px;padding:6px 10px;margin-top:2px}
+.page-main .action-card .action-from{margin:0 0 6px;font-size:16px;line-height:24px;font-weight:700;letter-spacing:0;color:#203b56}
+.page-main .action-card .action-issue{margin:0;font-size:14px;line-height:22px;color:#5b6b7c}
+.page-main .action-card .action-main{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;align-items:start}
+.page-main .action-card .action-main > div{text-align:left}
+.page-main .action-card .action-k{font-size:12px;line-height:18px;font-weight:700;letter-spacing:.04em;color:#8793a1;margin:0 0 8px}
+.page-main .action-card .action-main ul{margin:0;padding:0;list-style:none}
+.page-main .action-card .action-main li{position:relative;padding-left:12px;margin:0 0 6px;font-size:14px;line-height:22px;color:#3d4f63}
+.page-main .action-card .action-main li:last-child{margin-bottom:0}
+.page-main .action-card .action-main li::before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:#98a2b3}
+.page-main .action-card .action-v{margin:0;font-size:14px;line-height:22px;color:#3d4f63}
+.page-main table.cause-table,
+.page-main table.cause-table th,
+.page-main table.cause-table td{font-size:14px;line-height:22px}
+.page-main table.cause-table td b{font-size:14px;line-height:22px;font-weight:700}
+@media(max-width:900px){.page-main .path-list{flex-direction:column;gap:12px;overflow:visible;background:transparent}.page-main .path-item--1,.page-main .path-item--2,.page-main .path-item--3{margin-left:0;padding:24px;clip-path:none;border-radius:16px}.page-main .path-item--1{background:#f7fbfe}.page-main .path-item--2{background:#eaf3fa}.page-main .path-item--3{background:#dceaf6}.page-main .loop-grid,.page-main .priority-grid,.page-main .infra-grid,.page-main .layer-grid{grid-template-columns:1fr}.page-main .scene-card .scene-body,.page-main .action-card .action-main{grid-template-columns:1fr}.page-main .scene-card .scene-head,.page-main .action-card .action-head{flex-wrap:wrap}.page-main .pyramid-row{grid-template-columns:200px minmax(0,1fr) 120px}.page-main .pyramid-wedge{font-size:13px}}
+@media(max-width:700px){.page-main .wrap{padding:0 12px 35px;margin:14px auto}.page-main .hero{padding:28px 22px}.page-main .hero h1{font-size:27px}.page-main section{padding:20px 18px}.page-main .stats{grid-template-columns:1fr 1fr}.page-main .grid,.page-main .grid-3,.page-main .layer-grid{grid-template-columns:1fr}.page-main table{font-size:12px}.page-main th, .page-main td{padding:9px 8px}.page-main .pyramid{flex-direction:column;gap:10px}.page-main .pyramid-arrow{flex:0 0 auto;height:28px;justify-content:flex-start;padding-left:4px}.page-main .pyramid-arrow::before{left:8px;top:50%;bottom:auto;right:8px;width:auto;height:2px;margin-left:0;background:linear-gradient(90deg,rgba(47,155,122,.55) 0%,rgba(212,160,23,.55) 50%,rgba(196,91,82,.55) 100%)}.page-main .pyramid-arrow::after{left:auto;right:2px;top:50%;margin-left:0;margin-top:-4px;border-left:0;border-right:2px solid rgba(196,91,82,.55);border-top:2px solid rgba(196,91,82,.55);transform:rotate(45deg)}.page-main .pyramid-arrow span{writing-mode:horizontal-tb;transform:none;padding:0 10px}.page-main .pyramid-rows{min-height:0;grid-template-rows:none;gap:8px}.page-main .pyramid-row{grid-template-columns:1fr}.page-main .pyramid-wedge{clip-path:none !important;border-radius:10px 10px 0 0;justify-content:flex-start;text-align:left;padding:12px 14px}.page-main .pyramid-desc{padding:12px 14px}.page-main .pyramid-status{border-radius:0 0 10px 10px;padding:10px 14px;justify-content:flex-start}}
+@media print{body{background:#fff}.page-main .wrap{max-width:none;margin:0;padding:0}.page-main .hero{border-radius:0}.page-main section{box-shadow:none;margin-top:12px;break-inside:avoid}}
+
+</style>
+<style id="site-nav">
+
+
+
+
+
+
+
+  :root {
+    --color-primary: #1476FF;
+    --color-bg: #F5F5F5;
+    --color-surface: #ffffff;
+    --color-border: #e2e8f0;
+    --color-text: #191919;
+    --color-text-secondary: #595959;
+    --header-height: 56px;
+    --font: "PingFang SC", "Segoe UI", sans-serif;
+    --text-body: 14px;
+  }
+  html { scrollbar-gutter: stable; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    height: 56px;
+    min-height: 56px;
+    max-height: 56px;
+    box-sizing: border-box;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    overflow: visible;
+  }
+  .topbar-inner {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 24px;
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+  }
+  .brand {
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+    margin-right: 40px;
+  }
+  .brand span { color: #191919; }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+  }
+  .site-nav a {
+    font-family: var(--font);
+    text-decoration: none;
+    color: var(--color-text-secondary);
+    font-size: var(--text-body);
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .site-nav a:hover {
+    color: var(--color-primary);
+    background: var(--color-bg);
+    text-decoration: none;
+  }
+  .site-nav a.active {
+    color: var(--color-primary);
+    background: var(--color-bg);
+    font-weight: 600;
+  }
+
+  .site-nav .nav-item {
+    position: relative;
+  }
+  .site-nav .nav-item > .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .site-nav .nav-item > .nav-trigger::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid currentColor;
+    opacity: .55;
+    margin-left: 2px;
+  }
+  .site-nav .nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 148px;
+    padding: 10px 6px 6px;
+    margin: 0;
+    list-style: none;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition: opacity .15s ease, transform .15s ease, visibility .15s;
+    z-index: 300;
+  }
+  .site-nav .nav-dropdown-inner {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, .10);
+    padding: 6px;
+  }
+  .site-nav .nav-item:hover .nav-dropdown,
+  .site-nav .nav-item:focus-within .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .site-nav .nav-dropdown a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+  .site-nav .nav-dropdown a:hover {
+    color: var(--color-primary);
+    background: var(--color-bg);
+  }
+  .site-nav .nav-dropdown a.active {
+    color: var(--color-primary);
+    background: var(--color-bg);
+    font-weight: 600;
+  }
+  .site-nav .nav-item.is-active > .nav-trigger {
+    color: var(--color-primary);
+    background: var(--color-bg);
+    font-weight: 600;
+  }
+  @media (max-width: 720px) {
+    .topbar-inner { padding: 0 12px; }
+    .brand { margin-right: 16px; font-size: 13px; }
+    .site-nav a { padding: 6px 10px; font-size: 13px; }
+  }
+  .page-wrapper {
+    display: flex;
+    align-items: flex-start;
+    min-height: calc(100vh - 56px);
+  }
+  .sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px 0 32px;
+    border-right: 1px solid var(--color-border);
+    background: var(--color-surface);
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 20px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .sidebar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  .sidebar-section + .sidebar-section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+  }
+  .sidebar-label {
+    box-sizing: border-box;
+    height: 16px;
+    margin: 0 0 4px;
+    padding: 0 20px;
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 16px;
+    color: var(--color-text-secondary);
+    overflow: hidden;
+  }
+  .sidebar-nav ul { list-style: none; margin: 0; padding: 0; }
+  .sidebar-nav li { margin: 0; padding: 0; }
+  .sidebar-nav a {
+    display: block;
+    box-sizing: border-box;
+    height: 36px;
+    padding: 8px 18px 8px 20px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+    border-left: 2px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color .15s, background .15s, border-color .15s;
+  }
+  .sidebar-nav a:hover {
+    color: var(--color-text);
+    background: #F5F5F5;
+    text-decoration: none;
+  }
+  .sidebar-nav a.active {
+    color: var(--color-primary);
+    font-weight: 500;
+    background: #EEF5FF;
+    border-left-color: var(--color-primary);
+  }
+  .sidebar-nav a.is-pending {
+    cursor: default;
+  }
+  .sidebar-nav a.is-pending:hover {
+    color: var(--color-text-secondary);
+    background: transparent;
+  }
+  .page-main { flex: 1; min-width: 0; background: #eef2f6; color: #191919; font-family: "PingFang SC", "Segoe UI", sans-serif; }
+  .page-wrapper.no-sidebar .page-main { width: 100%; }
+  .page-wrapper.no-sidebar .content-shell {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .page-wrapper.no-sidebar .brand-spacer { display: none; }
+  .page-wrapper.no-sidebar .wrap {
+    width: min(1280px, calc(100% - 48px));
+    max-width: 1280px !important;
+    margin: 30px auto 0 !important;
+    padding: 0 0 56px !important;
+    box-sizing: border-box;
+  }
+  @media (max-width: 900px) {
+    .page-wrapper { flex-direction: column; }
+    .sidebar {
+      position: static;
+      width: 100%;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .page-wrapper.no-sidebar .wrap {
+      width: calc(100% - 24px);
+      margin: 14px auto 0 !important;
+      padding: 0 0 35px !important;
+    }
+  }
+  @media print { .topbar, .sidebar { display: none; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>ZZCOMPRESSION_GEO</span></a>
+        <nav class="site-nav" aria-label="主导航">
+      <div class="nav-item is-active">
+        <a class="nav-trigger" href="summary.html" aria-current="page">诊断报告</a>
+        <div class="nav-dropdown" role="menu">
+          <div class="nav-dropdown-inner">
+            <a href="summary.html" role="menuitem" class="active" aria-current="page">综合诊断</a>
+            <a href="diagnosis.html" role="menuitem">诊断明细</a>
+          </div>
+        </div>
+      </div>
+      <a href="proposal.html">商业提案</a>
+      <a href="cooperation.html">合作说明</a>
+    </nav>
+  </div>
+</div>
+<div class="page-wrapper no-sidebar">
+<div class="page-main">
+<div class="content-shell">
+<span class="brand-spacer" aria-hidden="true">ZZCOMPRESSION_GEO</span>
+<main class="wrap">
+<header class="hero">
+ <div class="kicker">GEO BRAND DIAGNOSTIC · INITIAL REVIEW</div>
+ <h1>ZZCOMPRESSION GEO 综合诊断</h1>
+ <p>本报告用于摸清 ZZCOMPRESSION 在 AI 回答中的可见度与认知断点：用户问品牌、质量、品类推荐、场景选购和竞品比较时，模型是否提得到、说得对、推得稳，并为后续官网第一信源建设提供依据。</p>
+ <div class="chips"><span class="chip">测试时间：2026年11月10日</span><span class="chip">测试平台：豆包 × DeepSeek</span><span class="chip">测试问题：5 题</span></div>
+</header>
+
+<section>
+ <h2>核心诊断结论</h2>
+
+ <h3 class="part-title">诊断洞察</h3>
+ <div class="insight-card">
+  <p class="lead">品牌已获得一定 AI 认知，但尚未形成稳定的品类与场景推荐优势。</p>
+  <ul class="insight-list">
+   <li>品牌认知类问题中已有一定表现</li>
+   <li>国产压缩袜推荐、越野跑场景选择等非品牌搜索中，品牌关联与主动推荐仍显不足</li>
+  </ul>
+ </div>
+
+ <div class="block-split">
+  <h3 class="part-title">GEO 建设方向</h3>
+  <p class="layer-caption">以 <b>ZZCOMPRESSION 官网</b>为 <b>GEO</b> 建设核心阵地，围绕 <b>三个层面</b>逐步完善：</p>
+  <div class="layer-grid">
+   <div class="layer">
+    <div class="idx">01</div>
+    <h3>让 AI 理解品牌</h3>
+    <p class="aim">品牌内容体系 · 认知基础</p>
+    <p class="desc">明确品牌定位，系统梳理压缩袜、压缩腿套等核心产品的分类、功能、参数及适用场景，建立清晰、统一的品牌与产品知识体系。</p>
+   </div>
+   <div class="layer">
+    <div class="idx">02</div>
+    <h3>让 AI 有据可依</h3>
+    <p class="aim">官方信源与证据 · 信任支撑</p>
+    <p class="desc">完善官网品牌信息、产品技术说明、工艺及质量检测资料，并结合可信第三方信息，为产品优势及运动场景中的应用价值提供真实、可验证的依据。</p>
+   </div>
+   <div class="layer">
+    <div class="idx">03</div>
+    <h3>让品牌被看见、被推荐</h3>
+    <p class="aim">AI 搜索可见度 · 效果表现</p>
+    <p class="desc">围绕国产压缩袜推荐、跑步装备选择、越野跑腿套选购及竞品比较等需求，提升品牌在相关 AI 回答中的出现情况、信息准确度与主动推荐表现。</p>
+   </div>
+  </div>
+ </div>
+
+</section>
+
+<section>
+ <h2>Part 1 · 测试题总览</h2>
+ <table class="overview">
+  <colgroup>
+   <col class="c-no">
+   <col class="c-q">
+   <col class="c-dim">
+   <col class="c-status">
+   <col class="c-find">
+  </colgroup>
+  <thead>
+   <tr>
+    <th class="c-no">题号</th>
+    <th class="c-q">测试问题</th>
+    <th class="c-dim">测评维度</th>
+    <th class="c-status">达标情况</th>
+    <th class="c-find">本轮发现</th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td class="c-no">Q1</td>
+    <td class="c-q">ZZCOMPRESSION 是什么品牌？<br>主要做什么产品？</td>
+    <td class="c-dim">品牌认知、事实准确</td>
+    <td class="c-status"><span class="tag mid">部分达标</span></td>
+    <td class="c-find">品牌能被识别；<span class="bad">持有 / 运营 / 生产主体说不清，核心产品和官网引用仍不稳定</span></td>
+   </tr>
+   <tr>
+    <td class="c-no">Q2</td>
+    <td class="c-q">ZZCOMPRESSION 质量怎么样？<br>适合跑步吗？</td>
+    <td class="c-dim">信任证据、场景关联</td>
+    <td class="c-status"><span class="tag mid">部分达标</span></td>
+    <td class="c-find">跑步场景能挂上；<span class="bad">豆包偏正向、DeepSeek 偏审慎，缺官网质量页和检测说明</span></td>
+   </tr>
+   <tr>
+    <td class="c-no">Q3</td>
+    <td class="c-q">国产压缩袜品牌有哪些？<br>值得推荐的是谁？</td>
+    <td class="c-dim">品类可见度、事实准确</td>
+    <td class="c-status"><span class="tag high">未达标</span></td>
+    <td class="c-find"><span class="bad">开放式推荐名单未出现 ZZ</span>；回答主要由其他运动及医用品牌构成</td>
+   </tr>
+   <tr>
+    <td class="c-no">Q4</td>
+    <td class="c-q">越野跑压缩腿套<br>怎么选？</td>
+    <td class="c-dim">场景关联、品类可见度</td>
+    <td class="c-status"><span class="tag high">未达标</span></td>
+    <td class="c-find"><span class="bad">场景回答未出现 ZZ</span>；竞品品牌及相关官网信息获得更多提及</td>
+   </tr>
+   <tr>
+    <td class="c-no">Q5</td>
+    <td class="c-q">ZZCOMPRESSION 和画跑、URG、奥尼捷<br>哪个更值得买？</td>
+    <td class="c-dim">比较推荐、信任证据</td>
+    <td class="c-status"><span class="tag good">基本达标</span></td>
+    <td class="c-find">点名比较时更倾向推荐 ZZ；<span class="bad">推荐理由仍缺少官网证据</span></td>
+   </tr>
+  </tbody>
+ </table>
+</section>
+
+<section>
+ <h2>Part 2 · GEO 综合判断</h2>
+ <p class="lead">ZZCOMPRESSION 已具备一定的 AI 品牌识别基础，但在品牌信息理解、官网信源引用及非品牌搜索推荐方面仍存在明显短板。当前 GEO 建设应从提升品牌可见度，转向统一品牌事实、完善官网信源，强化品类与场景关联，推动 AI 从认识品牌走向准确理解、可信引用与主动推荐。</p>
+
+ <div class="pyramid" aria-label="GEO 四层递进判断">
+  <div class="pyramid-arrow" aria-hidden="true"><span>识别 → 推荐</span></div>
+  <div class="pyramid-rows">
+   <div class="pyramid-row is-t1">
+    <div class="pyramid-wedge">被认识</div>
+    <div class="pyramid-desc">
+     <strong>品牌识别已有基础</strong>
+     <span>Q1 品牌查询中，AI 能够识别 ZZCOMPRESSION；Q5 与画跑、URG、奥尼捷的点名比较中，品牌也能进入候选，说明已具备一定的品牌认知基础。</span>
+    </div>
+    <div class="pyramid-status">已具备</div>
+   </div>
+   <div class="pyramid-row is-t2">
+    <div class="pyramid-wedge">被准确理解</div>
+    <div class="pyramid-desc">
+     <strong>品牌信息理解尚不稳定</strong>
+     <span>Q1 对品牌主体、运营关系及核心产品线的表述仍不清晰；Q2 对产品质量的判断存在平台差异，说明 AI 尚未形成稳定、准确的品牌与产品认知。</span>
+    </div>
+    <div class="pyramid-status">尚不稳定</div>
+   </div>
+   <div class="pyramid-row is-t3">
+    <div class="pyramid-wedge">被官方信息引用</div>
+    <div class="pyramid-desc">
+     <strong>官网尚未形成稳定的 AI 信源优势</strong>
+     <span>Q1、Q2、Q5 的回答较少以官网为主要依据，更多依赖展会页面、电商详情、短视频及竞品网站等外部信息。</span>
+    </div>
+    <div class="pyramid-status">相对薄弱</div>
+   </div>
+   <div class="pyramid-row is-t4">
+    <div class="pyramid-wedge">被主动推荐</div>
+    <div class="pyramid-desc">
+     <strong>非品牌搜索推荐覆盖不足</strong>
+     <span>Q3 国产压缩袜推荐、Q4 越野跑场景选购均未出现 ZZCOMPRESSION；仅在 Q5 点名比较时呈现推荐倾向，说明品牌尚未有效进入开放式品类与场景推荐名单。</span>
+    </div>
+    <div class="pyramid-status">尚未形成优势</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>Part 3 · 根因分析</h2>
+ <p class="lead">综合五道测试结果，当前 GEO 短板主要集中在官网官方信源、核心品类定义、非品牌搜索覆盖及产品优势证据四个方面。这些问题共同影响了 AI 对品牌的准确理解、信息引用与主动推荐。</p>
+ <table class="cause-table">
+  <thead><tr><th style="width:12%">建设优先级</th><th style="width:24%">核心问题</th><th>成因分析</th><th style="width:16%">对应题目</th></tr></thead>
+  <tbody>
+   <tr><td><span class="tag high">P0</span></td><td><b>官网官方信源建设不足</b></td><td>官网缺少系统、完整的品牌介绍、产品信息及质量说明，尚未形成能够充分支撑 AI 品牌认知的官方内容体系。</td><td>Q1、Q2、Q5</td></tr>
+   <tr><td><span class="tag high">P0</span></td><td><b>核心品类定义与区分不足</b></td><td>运动压缩袜、医用压力袜及压缩腿套等品类缺少清晰的定义与边界说明，导致 AI 容易混淆品类，影响品牌关联与场景匹配。</td><td>Q2、Q3、Q4</td></tr>
+   <tr><td><span class="tag high">P0</span></td><td><b>非品牌搜索推荐覆盖不足</b></td><td>在用户未指定品牌的品类推荐与场景选购中，ZZCOMPRESSION 尚未稳定进入 AI 推荐候选，相关答案更多由其他品牌占据。</td><td>Q3、Q4</td></tr>
+   <tr><td><span class="tag mid">P1</span></td><td><b>产品优势与质量证据不足</b></td><td>产品质量、技术特点及选购价值缺少充分、可核验的支撑材料，检测、耐久性、工艺及价格价值等信息有待完善。</td><td>Q2、Q5</td></tr>
+  </tbody>
+ </table>
+ <p class="deliver-note">说明：P0 / P1 为本轮 GEO 建设推进顺序（先解决什么、后完善什么），不是技术故障或风险严重程度评级。</p>
+</section>
+
+<section>
+ <h2>Part 4 · AI 推荐竞争格局</h2>
+ <p class="lead">竞争品牌已在本轮 AI 回答中占据品类推荐与运动场景选购位置。ZZCOMPRESSION 虽然在用户主动点名的比较场景中具备一定优势，但在开放式品类搜索与具体运动场景中，尚未形成稳定的品牌关联与推荐表现。下一步应将已有的比较优势，转化为开放式品类推荐与细分运动场景中的品牌可见度。</p>
+
+ <h3 class="part-title">三类搜索场景表现</h3>
+ <div class="scene-list" aria-label="三类搜索场景表现">
+  <article class="scene-card is-miss">
+   <div class="scene-head">
+    <div>
+     <div class="scene-label">开放品类推荐</div>
+     <h4 class="scene-q">国产压缩袜推荐</h4>
+    </div>
+    <span class="tag high">未进入推荐名单</span>
+   </div>
+   <div class="scene-body">
+    <div>
+     <div class="scene-k">本轮 AI 回答表现</div>
+     <p class="scene-v">豆包主要提及运动压缩袜相关品牌，DeepSeek 同时覆盖医用压力袜品牌；AI 提及肌动、速力达、长跑时代、悍将，以及振德、可孚、舒尔美等。</p>
+    </div>
+    <div>
+     <div class="scene-k">主要差距</div>
+     <p class="scene-v">尚未建立稳定的国产运动压缩袜品类关联，开放式品类搜索中未能进入推荐候选。</p>
+    </div>
+   </div>
+  </article>
+  <article class="scene-card is-miss">
+   <div class="scene-head">
+    <div>
+     <div class="scene-label">场景选购</div>
+     <h4 class="scene-q">越野跑腿套怎么选</h4>
+    </div>
+    <span class="tag high">未进入推荐名单</span>
+   </div>
+   <div class="scene-body">
+    <div>
+     <div class="scene-k">本轮 AI 回答表现</div>
+     <p class="scene-v">两个平台均提及 Compressport、CEP 等品牌，其他推荐还包括 Bauerfeind、UTO、飞比特、迪卡侬；DeepSeek 还引用了竞品官网。</p>
+    </div>
+    <div>
+     <div class="scene-k">主要差距</div>
+     <p class="scene-v">缺少能够支撑越野跑场景关联的官方产品信息与选购内容，尚未进入场景推荐候选。</p>
+    </div>
+   </div>
+  </article>
+  <article class="scene-card is-hit">
+   <div class="scene-head">
+    <div>
+     <div class="scene-label">点名品牌比较</div>
+     <h4 class="scene-q">vs 画跑 / URG / 奥尼捷</h4>
+    </div>
+    <span class="tag good">已进入比较，呈现推荐倾向</span>
+   </div>
+   <div class="scene-body">
+    <div>
+     <div class="scene-k">本轮 AI 回答表现</div>
+     <p class="scene-v">豆包与 DeepSeek 均将 ZZCOMPRESSION 纳入比较，并呈现推荐倾向。</p>
+    </div>
+    <div>
+     <div class="scene-k">主要差距</div>
+     <p class="scene-v">推荐依据仍较多依赖电商页面与用户反馈，官网缺少相应的产品优势、技术特点及质量证据支撑，品牌比较优势尚未转化为稳定的官方信任基础。</p>
+    </div>
+   </div>
+  </article>
+ </div>
+
+</section>
+
+<section>
+ <h2>Part 5 · GEO 优化建议</h2>
+ <p class="lead">基于 Part 2–4 的诊断结果，围绕品牌认知、官方信源、品类场景关联及产品信任四个方面，明确当前需要优先改善的内容，为后续 GEO 建设提供方向。</p>
+
+ <div class="action-list" aria-label="GEO 优化建议">
+  <article class="action-card is-p0">
+   <div class="action-head">
+    <div>
+     <div class="action-from">01｜统一品牌与产品信息</div>
+     <p class="action-issue">对应问题：品牌主体、产品分类及核心信息理解不稳定。</p>
+    </div>
+    <span class="tag high">P0 · 优先优化</span>
+   </div>
+   <div class="action-main">
+    <div>
+     <div class="action-k">优化建议</div>
+     <ul>
+      <li>明确品牌定位、品牌背景及企业主体关系。</li>
+      <li>统一压缩袜、压缩腿套等核心产品分类与定义。</li>
+      <li>梳理核心产品功能、参数及适用场景。</li>
+     </ul>
+    </div>
+    <div>
+     <div class="action-k">优化目标</div>
+     <p class="action-v">让 AI 准确认识品牌，形成清晰、统一的品牌与产品认知。</p>
+    </div>
+   </div>
+  </article>
+
+  <article class="action-card is-p0">
+   <div class="action-head">
+    <div>
+     <div class="action-from">02｜完善官网官方信源</div>
+     <p class="action-issue">对应问题：官网官方信息引用不足，缺少稳定的品牌信息来源。</p>
+    </div>
+    <span class="tag high">P0 · 优先优化</span>
+   </div>
+   <div class="action-main">
+    <div>
+     <div class="action-k">优化建议</div>
+     <ul>
+      <li>完善品牌介绍与企业主体信息。</li>
+      <li>补充产品中心、产品详情及常见问题等核心内容。</li>
+      <li>建立完整、一致的官网信息组织体系。</li>
+     </ul>
+    </div>
+    <div>
+     <div class="action-k">优化目标</div>
+     <p class="action-v">增强官网作为品牌官方信息来源的完整性与可信度，提高 AI 理解和引用官网内容的基础。</p>
+    </div>
+   </div>
+  </article>
+
+  <article class="action-card is-p1">
+   <div class="action-head">
+    <div>
+     <div class="action-from">03｜强化品类与场景关联</div>
+     <p class="action-issue">对应问题：开放式品类推荐与运动场景推荐覆盖不足。</p>
+    </div>
+    <span class="tag mid">P1 · 重点优化</span>
+   </div>
+   <div class="action-main">
+    <div>
+     <div class="action-k">优化建议</div>
+     <ul>
+      <li>完善运动压缩袜与医用压力袜的品类知识及区别说明。</li>
+      <li>围绕国产压缩袜、跑步装备及越野跑等需求完善专业内容。</li>
+      <li>加强产品功能与具体运动需求之间的关联。</li>
+     </ul>
+    </div>
+    <div>
+     <div class="action-k">优化目标</div>
+     <p class="action-v">增强品牌与相关品类、运动场景及用户搜索需求之间的关联，提升非品牌搜索中的推荐机会。</p>
+    </div>
+   </div>
+  </article>
+
+  <article class="action-card is-p1">
+   <div class="action-head">
+    <div>
+     <div class="action-from">04｜补充产品优势与质量证据</div>
+     <p class="action-issue">对应问题：产品优势缺少可核验依据，影响 AI 的推荐判断。</p>
+    </div>
+    <span class="tag mid">P1 · 重点优化</span>
+   </div>
+   <div class="action-main">
+    <div>
+     <div class="action-k">优化建议</div>
+     <ul>
+      <li>补充产品面料、结构、工艺及技术特点。</li>
+      <li>完善真实的检测报告、质量标准及认证资料。</li>
+      <li>增加耐久性、使用体验及产品价值等支撑信息。</li>
+     </ul>
+    </div>
+    <div>
+     <div class="action-k">优化目标</div>
+     <p class="action-v">为 AI 判断产品质量、差异化优势及推荐价值提供真实、可验证的依据。</p>
+    </div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<div class="footer">GEO BRAND DIAGNOSTIC · INITIAL REVIEW<br>ZZCOMPRESSION｜综合诊断｜测 → 判 → 问 → 做</div>
+</main>
+</div>
+</div>
+</div>
+</body>
+</html>

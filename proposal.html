@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建设方案与商业提案 · ZZCOMPRESSION_GEO</title>
+<style id="report">
+
+:root{--ink:#182230;--muted:#667085;--line:#e5eaf0;--bg:#eef2f6;--blue:#244b73;--blue2:#eaf1f8;--teal:#187a72;--amber:#a85b18;--red:#a33c35;--card:#fbfcfd;--accent:#3d6a96}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.page-main .wrap{max-width:1280px;margin:30px auto;padding:0 22px 56px}.page-main .hero{background:linear-gradient(135deg,#141c2b 0%,#1e2f45 52%,#2a4060 100%);color:#fff;border-radius:20px;padding:42px 46px;position:relative;overflow:hidden;box-shadow:0 12px 32px #141c2b22}
+.page-main .hero::after{content:"";position:absolute;right:-48px;top:-48px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(120,160,210,.22) 0%,transparent 70%);pointer-events:none}
+.page-main .kicker{font-size:12px;letter-spacing:2px;opacity:1;color:#9eb6d4}.page-main .hero h1{font-size:34px;line-height:1.25;margin:14px 0;position:relative;z-index:1}.page-main .hero p{max-width:820px;color:#d5deea;margin:12px 0 0;position:relative;z-index:1}.page-main .meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin-top:22px;font-size:13px;line-height:1.5;color:#b4c3d6;position:relative;z-index:1}.page-main .meta-row span + span::before{content:"·";display:inline-block;margin:0 12px;color:#7f94ad}
+.page-main section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 40px;margin-top:18px;box-shadow:0 8px 24px #1d29390a}
+.page-main h2{font-size:24px;line-height:32px;margin:0 0 24px;display:flex;align-items:center;gap:12px}.page-main h2 .n{font-size:12px;color:var(--blue);background:var(--blue2);padding:5px 9px;border-radius:6px;letter-spacing:1px;font-weight:700}
+.page-main h3{font-size:14px;line-height:22px;margin:24px 0 8px;font-weight:700;color:#1f3348}.page-main h2 + h3,.page-main h2 + .lead,.page-main h2 + .sublead{margin-top:0}.page-main h4{font-size:14px;line-height:22px;margin:24px 0 16px;color:#1f3348;font-weight:700}
+.page-main p{margin:8px 0;font-size:14px;line-height:22px;color:#3d4f63}
+.page-main .lead{font-size:14px;font-weight:400;line-height:22px;color:#203b56;margin:0 0 16px}
+.page-main .sublead{margin:0 0 16px;font-size:14px;line-height:22px;color:#5b6b7c}
+.page-main .muted,.page-main .note{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0}
+.page-main .callout{border-left:4px solid var(--blue);background:#f3f7fb;padding:15px 18px;margin:18px 0 0;border-radius:0 8px 8px 0;font-size:14px;line-height:22px;color:#3d4f63}
+.page-main .callout b{color:#203b56}
+.page-main .callout.warn{border-left-color:var(--amber);background:#fff8f0}
+.page-main table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14px}.page-main th{background:#f1f5f8;color:#33475b;text-align:left;font-weight:650}.page-main th,.page-main td{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:22px;font-size:14px}.page-main tr:last-child td{border-bottom:0}
+.page-main tr.is-total td{background:#f1f5f8;font-weight:650;border-top:1px solid #c5d4e4}
+.page-main .tag{display:inline-block;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:650;white-space:nowrap}.page-main .high{background:#fff0ed;color:var(--red)}.page-main .mid{background:#fff5e8;color:var(--amber)}.page-main .good{background:#eaf1f8;color:var(--blue)}.page-main .neutral{background:#edf2f7;color:#526477}
+.page-main .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:0}
+.page-main .panel{border:1px solid #eef2f6;border-radius:16px;padding:24px;background:var(--card);box-shadow:0 1px 0 #fff inset}
+.page-main .panel h3{margin:0 0 8px;font-size:16px;line-height:24px;font-weight:700;color:var(--blue)}
+.page-main .panel p{margin:0;font-size:14px;line-height:22px;color:#5b6b7c}
+.page-main .panel .panel-k{margin:0 0 10px;font-size:12px;line-height:18px;letter-spacing:.08em;font-weight:700;color:var(--accent)}
+.page-main .panel .panel-q{margin:12px 0 0;font-size:14px;line-height:22px;color:#667085}
+.page-main .goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0}
+.page-main .goal-card{border-radius:16px;padding:24px;background:var(--card);border:1px solid #eef2f6}
+.page-main .goal-card .idx{font-size:12px;line-height:18px;letter-spacing:.08em;font-weight:700;color:var(--accent);margin:0 0 10px}
+.page-main .goal-card h3{margin:0 0 8px;font-size:16px;line-height:24px;font-weight:700;color:var(--blue)}
+.page-main .goal-card p{margin:0;font-size:14px;line-height:22px;color:#5b6b7c}
+.page-main .goal-card .focus{margin:12px 0 0;padding-top:12px;border-top:1px solid #eef2f6;font-size:14px;line-height:22px;color:#526477}
+.page-main .goal-card .focus b{color:#33475b;font-weight:650}
+.page-main .module{margin-top:28px;padding-top:28px;border-top:1px solid #e5eaf0}
+.page-main .module:first-of-type{margin-top:24px}
+.page-main .module-idx{font-size:12px;line-height:18px;letter-spacing:.08em;font-weight:700;color:var(--accent);margin:0 0 10px}
+.page-main .module-title{margin:0 0 8px;font-size:16px;line-height:24px;font-weight:700;color:var(--blue)}
+.page-main .module-aim{margin:0 0 12px;font-size:14px;line-height:22px;font-weight:650;color:#526477}
+.page-main .deliver-box{margin:16px 0 0;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid #eef2f6;border-left:4px solid var(--accent);font-size:14px;line-height:22px;color:#3d4f63}
+.page-main .deliver-box b{color:var(--blue)}
+.page-main .check-list{margin:0;padding:0;list-style:none}
+.page-main .check-list li{position:relative;padding-left:14px;margin:0 0 6px;font-size:14px;line-height:22px;color:#3d4f63}
+.page-main .check-list li:last-child{margin-bottom:0}
+.page-main .check-list li::before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;border-radius:50%;background:#98a2b3}
+.page-main .phase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0}
+.page-main .phase-card{border-radius:16px;padding:24px;background:var(--card);border:1px solid #eef2f6}
+.page-main .phase-card .week{margin:0 0 10px;font-size:12px;line-height:18px;letter-spacing:.08em;font-weight:700;color:var(--accent)}
+.page-main .phase-card h3{margin:0 0 8px;font-size:16px;line-height:24px;font-weight:700;color:var(--blue)}
+.page-main .phase-card p{margin:0;font-size:14px;line-height:22px;color:#5b6b7c}
+.page-main .result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0}
+.page-main .result-card{border-radius:16px;padding:24px;background:var(--card);border:1px solid #eef2f6;display:flex;flex-direction:column}
+.page-main .result-card .idx{font-size:12px;line-height:18px;letter-spacing:.08em;font-weight:700;color:var(--accent);margin:0 0 10px}
+.page-main .result-card h3{margin:0 0 16px;font-size:16px;line-height:24px;font-weight:700;color:var(--blue)}
+.page-main .result-card .qty{margin:0 0 16px;font-size:22px;line-height:28px;font-weight:700;color:var(--blue)}
+.page-main .result-card p{margin:0;font-size:14px;line-height:22px;color:#5b6b7c}
+.page-main .pay-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.page-main .pay-list li{border-radius:16px;padding:24px;background:var(--card);border:1px solid #eef2f6}
+.page-main .pay-list .pay-step{display:block;font-size:12px;line-height:18px;letter-spacing:.08em;font-weight:700;color:var(--accent);margin:0 0 10px}
+.page-main .pay-list b{display:block;font-size:16px;line-height:24px;color:var(--blue);margin:0 0 8px}
+.page-main .pay-list span{font-size:14px;line-height:22px;color:#5b6b7c}
+.page-main .footer{text-align:center;color:#8793a1;font-size:12px;padding:28px 0 0}
+.page-main a{color:var(--blue)}
+.page-main h2 + .lead,.page-main h2 + .sublead{margin-top:0}
+.page-main .lead + .grid-3,.page-main .lead + .goal-grid,.page-main .lead + .phase-grid,.page-main .lead + .result-grid,.page-main .sublead + .goal-grid{margin-top:0}
+.page-main h3 + .pay-list{margin-top:16px}
+@media(max-width:1100px){.page-main .phase-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.page-main .grid-3,.page-main .goal-grid,.page-main .result-grid,.page-main .pay-list,.page-main .phase-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.page-main .wrap{padding:0 12px 35px;margin:14px auto}.page-main .hero{padding:28px 22px}.page-main .hero h1{font-size:27px}.page-main section{padding:20px 18px}.page-main table{font-size:12px}.page-main th,.page-main td{padding:9px 8px}}
+@media print{body{background:#fff}.page-main .wrap{max-width:none;margin:0;padding:0}.page-main .hero{border-radius:0}.page-main section{box-shadow:none;margin-top:12px;break-inside:avoid}}
+
+</style>
+<style id="site-nav">
+
+
+
+
+
+
+  :root {
+    --color-primary: #1476FF;
+    --color-bg: #F5F5F5;
+    --color-surface: #ffffff;
+    --color-border: #e2e8f0;
+    --color-text: #191919;
+    --color-text-secondary: #595959;
+    --header-height: 56px;
+    --font: "PingFang SC", "Segoe UI", sans-serif;
+    --text-body: 14px;
+  }
+  html { scrollbar-gutter: stable; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    height: 56px;
+    min-height: 56px;
+    max-height: 56px;
+    box-sizing: border-box;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    overflow: visible;
+  }
+  .topbar-inner {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 24px;
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+  }
+  .brand {
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+    margin-right: 40px;
+  }
+  .brand span { color: #191919; }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+  }
+  .site-nav a {
+    font-family: var(--font);
+    text-decoration: none;
+    color: var(--color-text-secondary);
+    font-size: var(--text-body);
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .site-nav a:hover {
+    color: var(--color-primary);
+    background: var(--color-bg);
+    text-decoration: none;
+  }
+  .site-nav a.active {
+    color: var(--color-primary);
+    background: var(--color-bg);
+    font-weight: 600;
+  }
+
+  .site-nav .nav-item {
+    position: relative;
+  }
+  .site-nav .nav-item > .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .site-nav .nav-item > .nav-trigger::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid currentColor;
+    opacity: .55;
+    margin-left: 2px;
+  }
+  .site-nav .nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 148px;
+    padding: 10px 6px 6px;
+    margin: 0;
+    list-style: none;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition: opacity .15s ease, transform .15s ease, visibility .15s;
+    z-index: 300;
+  }
+  .site-nav .nav-dropdown-inner {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, .10);
+    padding: 6px;
+  }
+  .site-nav .nav-item:hover .nav-dropdown,
+  .site-nav .nav-item:focus-within .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .site-nav .nav-dropdown a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+  .site-nav .nav-dropdown a:hover {
+    color: var(--color-primary);
+    background: var(--color-bg);
+  }
+  .site-nav .nav-dropdown a.active {
+    color: var(--color-primary);
+    background: var(--color-bg);
+    font-weight: 600;
+  }
+  .site-nav .nav-item.is-active > .nav-trigger {
+    color: var(--color-primary);
+    background: var(--color-bg);
+    font-weight: 600;
+  }
+  @media (max-width: 720px) {
+    .topbar-inner { padding: 0 12px; }
+    .brand { margin-right: 16px; font-size: 13px; }
+    .site-nav a { padding: 6px 10px; font-size: 13px; }
+  }
+  .page-wrapper {
+    display: flex;
+    align-items: flex-start;
+    min-height: calc(100vh - 56px);
+  }
+  .page-main { flex: 1; min-width: 0; background: #eef2f6; color: #191919; font-family: "PingFang SC", "Segoe UI", sans-serif; }
+  .page-wrapper.no-sidebar .page-main { width: 100%; }
+  .page-wrapper.no-sidebar .content-shell {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .page-wrapper.no-sidebar .brand-spacer { display: none; }
+  .page-wrapper.no-sidebar .wrap {
+    width: min(1280px, calc(100% - 48px));
+    max-width: 1280px !important;
+    margin: 30px auto 0 !important;
+    padding: 0 0 56px !important;
+    box-sizing: border-box;
+  }
+  @media (max-width: 900px) {
+    .page-wrapper.no-sidebar .wrap {
+      width: calc(100% - 24px);
+      margin: 14px auto 0 !important;
+      padding: 0 0 35px !important;
+    }
+  }
+  @media print { .topbar { display: none; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>ZZCOMPRESSION_GEO</span></a>
+        <nav class="site-nav" aria-label="主导航">
+      <div class="nav-item">
+        <a class="nav-trigger" href="summary.html">诊断报告</a>
+        <div class="nav-dropdown" role="menu">
+          <div class="nav-dropdown-inner">
+            <a href="summary.html" role="menuitem">综合诊断</a>
+            <a href="diagnosis.html" role="menuitem">诊断明细</a>
+          </div>
+        </div>
+      </div>
+      <a href="proposal.html" class="active" aria-current="page">商业提案</a>
+      <a href="cooperation.html">合作说明</a>
+    </nav>
+  </div>
+</div>
+<div class="page-wrapper no-sidebar">
+<div class="page-main">
+<div class="content-shell">
+<span class="brand-spacer" aria-hidden="true">ZZCOMPRESSION_GEO</span>
+<main class="wrap">
+<header class="hero">
+ <div class="kicker">GEO GROWTH PLAN · ZZCOMPRESSION</div>
+ <h1>ZZCOMPRESSION<br>GEO 建设方案与商业提案</h1>
+ <p>基于 AI 搜索现状诊断，以品牌战略为起点，以官网核心内容建设为主体，以 AI 亲和基础设施为支撑，建立清晰、可信、可持续维护的品牌官方信息体系。</p>
+ <div class="meta-row">
+  <span>项目对象：ZZCOMPRESSION</span>
+  <span>项目类型：GEO 内容与基础设施建设</span>
+  <span>建议周期：15–16 周</span>
+ </div>
+</header>
+
+<section>
+ <h2><span class="n">01</span> 项目建设目标</h2>
+ <p class="sublead">本项目不以重复铺设商品详情页为目标，而是优先补齐品牌认知、品类理解、场景内容与官方证据。</p>
+ <div class="goal-grid">
+  <article class="goal-card">
+   <div class="idx">GOAL 01</div>
+   <h3>建立清晰的品牌认知</h3>
+   <p>梳理品牌定位、品牌主体、产品体系与核心优势，让 AI 能够准确理解 ZZCOMPRESSION。</p>
+   <p class="focus"><b>重点：</b>品牌信息、产品知识、差异化优势</p>
+  </article>
+  <article class="goal-card">
+   <div class="idx">GOAL 02</div>
+   <h3>建设可信的官网内容资产</h3>
+   <p>围绕品牌、品类、运动场景、技术与品质依据，形成系统化的官网官方内容。</p>
+   <p class="focus"><b>重点：</b>少量高价值页面，而非复制全部淘宝商品页</p>
+  </article>
+  <article class="goal-card">
+   <div class="idx">GOAL 03</div>
+   <h3>完善 AI 亲和基础设施</h3>
+   <p>优化网站内容发现、语义结构和机器可读性，为 AI 发现、读取和理解官网信息提供基础。</p>
+   <p class="focus"><b>重点：</b>访问规则、结构化数据、内容可读取性</p>
+  </article>
+ </div>
+</section>
+
+<section>
+ <h2><span class="n">02</span> 整体建设方案</h2>
+ <p class="lead">三个服务模块前后衔接：先明确品牌应该表达什么，再建设官网内容，最后完善 AI 亲和基础设施。</p>
+
+ <div class="grid-3">
+  <article class="panel">
+   <div class="panel-k">MODULE 01 · STRATEGY</div>
+   <h3>品牌战略与用户洞察</h3>
+   <p>明确品牌定位、目标用户、搜索需求和竞争机会。</p>
+   <p class="panel-q">回答：品牌应该向 AI 表达什么。</p>
+  </article>
+  <article class="panel">
+   <div class="panel-k">MODULE 02 · CONTENT</div>
+   <h3>官网 GEO 核心内容建设</h3>
+   <p>将策略转化为官网内容资产。</p>
+   <p class="panel-q">回答：官网需要建设哪些内容。</p>
+  </article>
+  <article class="panel">
+   <div class="panel-k">MODULE 03 · INFRASTRUCTURE</div>
+   <h3>AI 亲和基础设施建设</h3>
+   <p>优化网站技术结构与内容读取方式。</p>
+   <p class="panel-q">回答：如何让机器更容易发现和理解。</p>
+  </article>
+ </div>
+
+ <div class="module">
+  <div class="module-idx">模块 01</div>
+  <h3 class="module-title">品牌战略与用户洞察</h3>
+  <table>
+   <thead><tr><th style="width:22%">工作内容</th><th>具体工作</th></tr></thead>
+   <tbody>
+    <tr><td><b>品牌战略梳理</b></td><td>梳理品牌定位、背景、核心价值、差异化优势，以及品牌主体与企业关系等基础事实。</td></tr>
+    <tr><td><b>用户洞察</b></td><td>分析目标用户、使用需求、购买决策因素及不同运动场景下的关注点。</td></tr>
+    <tr><td><b>搜索需求分析</b></td><td>整理品类词、产品词、场景词、问题词和品牌比较词，识别用户搜索意图。</td></tr>
+    <tr><td><b>竞品分析</b></td><td>分析相关品牌定位、产品信息、官网内容布局及 AI 搜索回答中的呈现情况。</td></tr>
+    <tr><td><b>GEO 内容策略</b></td><td>确定官网内容主题、页面架构、建设优先级及各页面需要回答的核心问题。</td></tr>
+   </tbody>
+  </table>
+  <div class="deliver-box"><b>模块交付：</b>1 份《品牌战略与 GEO 用户洞察报告》，包含品牌信息梳理、用户与搜索需求分析、竞品分析及官网 GEO 内容策略。</div>
+ </div>
+
+ <div class="module">
+  <div class="module-idx">模块 02</div>
+  <h3 class="module-title">官网 GEO 核心内容建设</h3>
+  <p class="module-aim">建议首期采用轻量化建设：优先完成 5 个核心页面，按实际业务需要增补 1–2 个选择性页面。不复制淘宝全量商品详情页。</p>
+  <table>
+   <thead><tr><th style="width:8%">编号</th><th style="width:20%">建议页面</th><th>核心内容与建设目的</th><th style="width:12%">优先级</th></tr></thead>
+   <tbody>
+    <tr><td>01</td><td><b>品牌介绍页</b></td><td>整合品牌定位、品牌背景、所属企业、品牌发展、核心优势与产品方向。将原先分开的品牌介绍和企业主体信息合并。</td><td><span class="tag good">首期必做</span></td></tr>
+    <tr><td>02</td><td><b>产品与品类中心页</b></td><td>介绍压缩袜、压缩腿套等产品类别、系列、核心区别、主要功能和适用场景。不需要罗列全部 SKU。</td><td><span class="tag good">首期必做</span></td></tr>
+    <tr><td>03</td><td><b>运动压缩袜品类知识页</b></td><td>解释运动压缩袜的定义、功能、分类、适用场景，以及与医用压力袜的区别。</td><td><span class="tag good">首期必做</span></td></tr>
+    <tr><td>04</td><td><b>运动场景与选购指南</b></td><td>整合跑步、越野跑等场景需求，说明不同运动需求下的产品选择思路与注意事项。</td><td><span class="tag good">首期必做</span></td></tr>
+    <tr><td>05</td><td><b>产品技术与品质说明页</b></td><td>整合面料、编织工艺、产品结构、技术特点、质量标准及可公开的检测或认证依据。</td><td><span class="tag good">首期必做</span></td></tr>
+    <tr><td>06</td><td><b>核心产品介绍页</b></td><td>选择 2–3 款有代表性的核心产品，说明产品特点、关键参数、适用人群与场景，并链接淘宝对应商品。</td><td><span class="tag mid">按需增补</span></td></tr>
+    <tr><td>07</td><td><b>品牌 FAQ</b></td><td>整理品牌、产品区别、尺码、使用、维护与购买常见问题；内容较少时直接合并到相关页面。</td><td><span class="tag mid">按需增补</span></td></tr>
+   </tbody>
+  </table>
+  <p class="note">页面数量建议：首期 <b>5 个核心页面</b>；核心产品介绍页建议先选 2–3 款，不按全部 SKU 铺开；FAQ 优先融入现有页面。正式报价前先盘点官网，确认哪些页面需要新建、哪些只需优化，再形成双方确认的页面清单。</p>
+
+  <h4>注：官网与淘宝的内容分工</h4>
+  <table>
+   <thead><tr><th style="width:18%">内容类型</th><th>品牌官网</th><th>淘宝店铺</th></tr></thead>
+   <tbody>
+    <tr><td><b>品牌与企业信息</b></td><td>系统说明，作为官方信息来源。</td><td>简要展示品牌信息。</td></tr>
+    <tr><td><b>产品分类与知识</b></td><td>解释品类、功能、产品差异及适用场景。</td><td>按商品分类展示在售产品。</td></tr>
+    <tr><td><b>核心产品信息</b></td><td>保留核心产品概述、关键参数和技术特点。</td><td>承载完整 SKU、颜色、尺码、规格及商品详情。</td></tr>
+    <tr><td><b>交易信息</b></td><td>设置清晰的商品购买跳转入口。</td><td>承载价格、促销、库存、评价及下单交易。</td></tr>
+   </tbody>
+  </table>
+  <div class="callout">
+   <b>内容边界：</b>官网不是淘宝商品详情页的复制品。官网负责建立品牌知识体系和官方信源，淘宝负责商品展示与交易转化。官网可链接至对应淘宝商品，但品牌关键事实、核心产品信息和技术依据应在官网保留。淘宝内容能否被各 AI 平台稳定抓取和引用，需以实际平台表现为准。
+  </div>
+  <div class="deliver-box"><b>模块交付：</b>5 个官网 GEO 核心页面（品牌介绍、产品与品类中心、品类知识、运动场景与选购、产品技术与品质说明）；核心产品介绍页及 FAQ 按需增补，最终以双方确认的页面清单为准。</div>
+ </div>
+
+ <div class="module">
+  <div class="module-idx">模块 03</div>
+  <h3 class="module-title">AI 亲和基础设施建设</h3>
+  <table>
+   <thead><tr><th style="width:24%">建设项目</th><th>具体工作</th></tr></thead>
+   <tbody>
+    <tr><td><b>网站访问与内容发现</b></td><td>检查 robots.txt、sitemap.xml，按实际需要规范网站访问规则与内容发现。</td></tr>
+    <tr><td><b>AI 内容导航</b></td><td>根据网站内容结构建设或完善 llms.txt，列出核心页面与内容主题。</td></tr>
+    <tr><td><b>机器友好内容格式</b></td><td>为核心页面提供 Markdown 输出或转换机制，具体方式根据现有网站架构确定。</td></tr>
+    <tr><td><b>结构化数据</b></td><td>按页面实际内容配置适用的 Organization、Product 等 Schema。</td></tr>
+    <tr><td><b>页面语义与内容可读取性</b></td><td>优化 HTML 语义结构、标题层级、正文和链接；检查轮播、标签切换、折叠面板等动态组件中的关键信息是否可读取。</td></tr>
+   </tbody>
+  </table>
+  <h4>重点检查：轮播内容可转写</h4>
+  <ul class="check-list">
+   <li>Banner 标题、说明和按钮应以独立文本及链接呈现，而非仅存在于图片中。</li>
+   <li>非当前展示帧的关键信息应在页面初始结构中可访问。</li>
+   <li>图片中的产品名称和功能卖点等重要信息应有对应文本表达。</li>
+   <li>按钮链接应具备明确目标地址。</li>
+  </ul>
+  <div class="deliver-box"><b>模块交付：</b>1 套 AI 亲和基础设施配置与技术检查成果，包括适用文件、结构化数据配置及页面可读取性检查记录。具体实施范围以官网技术架构、现有配置及开发权限审查为准。</div>
+ </div>
+</section>
+
+<section>
+ <h2><span class="n">03</span> 项目实施周期</h2>
+ <p class="lead">项目从零建站，由项目负责人统筹完成策略、内容、视觉设计、页面搭建、基础配置与上线验收。按周末兼职投入估算，建议周期为 15–16 周。</p>
+ <div class="phase-grid">
+  <article class="phase-card">
+   <div class="week">第 1–2 周</div>
+   <h3>品牌战略与用户洞察</h3>
+   <p>品牌梳理、用户分析、竞品研究、搜索需求及内容策略。</p>
+  </article>
+  <article class="phase-card">
+   <div class="week">第 3–4 周</div>
+   <h3>网站基础搭建</h3>
+   <p>域名与网站运行环境、建站系统部署、视觉风格及页面架构。</p>
+  </article>
+  <article class="phase-card">
+   <div class="week">第 5–7 周</div>
+   <h3>核心内容建设</h3>
+   <p>首页及 5 个核心页面的内容策划、文案与 GEO 优化。</p>
+  </article>
+  <article class="phase-card">
+   <div class="week">第 8–11 周</div>
+   <h3>页面设计与开发</h3>
+   <p>页面视觉设计、组件搭建、内容录入及移动端适配。</p>
+  </article>
+  <article class="phase-card">
+   <div class="week">第 12–13 周</div>
+   <h3>AI 亲和技术配置</h3>
+   <p>robots、sitemap、llms、Schema 与内容可读取性检查。</p>
+  </article>
+  <article class="phase-card">
+   <div class="week">第 14–16 周</div>
+   <h3>上线验收与复测</h3>
+   <p>网站功能测试、上线验收、AI 平台复测及交付总结。</p>
+  </article>
+ </div>
+ <p class="note">项目周期按每周末投入约 8–10 小时估算；客户资料提供、页面审核或需求变更延迟时，交付时间相应顺延。项目周期以双方确认的页面数量、客户资料提供进度、审核反馈及官网开发配合情况为准。客户需配合提供品牌与企业资料、产品参数、图片、工艺及检测证明，并协调必要的网站后台或开发权限。</p>
+</section>
+
+<section>
+ <h2><span class="n">04</span> 项目交付成果</h2>
+ <p class="lead">项目完成后，形成品牌策略、可管理的品牌官网、GEO 技术基础设施和效果复测四类成果。</p>
+ <div class="result-grid">
+  <article class="result-card">
+   <div class="idx">01</div>
+   <h3>品牌与用户洞察报告</h3>
+   <div class="qty">1 份</div>
+   <p>品牌信息梳理、目标用户与搜索需求、竞品分析、AI 搜索现状及官网 GEO 内容策略。</p>
+  </article>
+  <article class="result-card">
+   <div class="idx">02</div>
+   <h3>品牌官网及 GEO 核心内容</h3>
+   <div class="qty">1+5+1 页面</div>
+   <p>从零搭建 1 个首页、5 个核心内容页面及 1 个联系入口/联系页面；包含网站管理后台、基础菜单、响应式页面及内容录入。</p>
+  </article>
+  <article class="result-card">
+   <div class="idx">03</div>
+   <h3>AI 亲和基础设施</h3>
+   <div class="qty">1 套</div>
+   <p>网站访问规则、AI 内容导航、Markdown 方案、Schema 配置及页面语义与可读取性优化。</p>
+  </article>
+  <article class="result-card">
+   <div class="idx">04</div>
+   <h3>GEO 效果复测报告</h3>
+   <div class="qty">1 份</div>
+   <p>沿用初始五道测试题，对比品牌识别、信息准确性、官网引用、品类与场景推荐表现，并提出后续优化建议。</p>
+  </article>
+ </div>
+</section>
+
+<section>
+ <h2><span class="n">05</span> 项目效果与验收方向</h2>
+ <p class="lead">以实际建设成果作为交付验收依据，并通过约定测试问题观察 AI 搜索表现变化。</p>
+ <table>
+  <thead><tr><th style="width:16%">评估维度</th><th style="width:34%">预期建设成果</th><th>观察指标</th></tr></thead>
+  <tbody>
+   <tr><td><b>品牌认知</b></td><td>形成统一、清晰的品牌与产品知识体系。</td><td>品牌信息识别、主体与产品事实准确性。</td></tr>
+   <tr><td><b>官网内容</b></td><td>建立品牌、产品、品类、场景及信任内容页面。</td><td>页面完整度、内容结构与页面可读取性。</td></tr>
+   <tr><td><b>官方信源</b></td><td>完善官网信息与产品证据，增强官方内容支撑。</td><td>官网引用情况、官方信息采纳情况。</td></tr>
+   <tr><td><b>AI 搜索表现</b></td><td>拓展品类与运动场景内容覆盖，持续优化信息表达。</td><td>品类关联、场景匹配、主动推荐表现。</td></tr>
+  </tbody>
+ </table>
+ <p class="note">说明：AI 搜索结果受平台算法、数据来源及模型更新等因素影响，项目不承诺固定排名或必然推荐。效果评估以官网建设成果及约定测试问题在指定平台、指定时间的前后变化为依据。</p>
+</section>
+
+<section>
+ <h2><span class="n">06</span> 项目费用与付款方式</h2>
+ <p class="lead">本报价按从零建设轻量化品牌官网、完成 5 个核心内容页面及基础 GEO 技术配置估算。</p>
+ <table>
+  <thead><tr><th style="width:8%">编号</th><th style="width:24%">费用项目</th><th>服务范围</th><th style="width:14%">报价</th></tr></thead>
+  <tbody>
+   <tr><td>01</td><td><b>品牌战略与用户洞察</b></td><td>品牌定位梳理、用户与搜索需求分析、竞品研究、GEO 内容策略及报告</td><td>¥4,800</td></tr>
+   <tr><td>02</td><td><b>官网策划与内容建设</b></td><td>网站架构规划、首页及 5 个核心页面内容策划与文案撰写</td><td>¥6,800</td></tr>
+   <tr><td>03</td><td><b>官网设计与搭建</b></td><td>网站系统部署与基础配置、视觉设计、首页及内容页面搭建、移动端适配、后台设置与上线部署</td><td>¥9,800</td></tr>
+   <tr><td>04</td><td><b>AI 亲和基础设施</b></td><td>robots.txt、sitemap.xml、llms.txt、Schema、Markdown 方案及页面可读取性检查</td><td>¥5,000</td></tr>
+   <tr><td>05</td><td><b>上线验收与效果复测</b></td><td>功能与页面检查、上线验收、原五道测试问题复测及总结报告</td><td>¥3,400</td></tr>
+   <tr class="is-total"><td></td><td><b>项目总费用</b></td><td>ZZCOMPRESSION GEO 品牌官网建设项目</td><td><b>¥29,800</b></td></tr>
+  </tbody>
+ </table>
+
+ <h3>建议付款节点</h3>
+ <ul class="pay-list">
+  <li><span class="pay-step">PROJECT START</span><b>项目启动</b><span>合同确认后支付项目费用的 50%。</span></li>
+  <li><span class="pay-step">MID-TERM</span><b>中期交付</b><span>页面内容及阶段成果确认后支付 30%。</span></li>
+  <li><span class="pay-step">ACCEPTANCE</span><b>上线验收</b><span>约定内容上线并完成验收后支付 20%。</span></li>
+ </ul>
+
+ <div class="callout warn">
+  <b>费用范围与责任边界：</b>报价包含 1 个中文品牌官网（首页 + 5 个核心内容页面 + 1 个联系入口/联系页面）的策划、设计、搭建及上线；包含网站管理后台基础配置与约定的 GEO 技术配置。核心产品介绍页（2–3 款）及独立 FAQ 页面不在基础报价内，如需增加另行确认。域名注册、服务器/托管、付费主题与插件授权、第三方服务费用由客户另行承担，账号及资产归客户所有。<br><br>
+  不包含：全量 SKU 商品详情页、商城交易/会员/支付/库存系统、淘宝系统对接、多语言版本、专业摄影摄像、软文发布投放、长期内容运营、长期运维及复杂定制开发。超出约定页面和功能范围的新增需求另行报价。客户需按约定提供真实品牌、产品、工艺及检测资料，并及时审核确认。页面文案与视觉修改建议包含每个页面两轮集中修改。
+ </div>
+</section>
+
+<div class="footer">GEO GROWTH PLAN · ZZCOMPRESSION<br>建设方案与商业提案 · 项目范围及报价以双方最终确认版本为准</div>
+</main>
+</div>
+</div>
+</div>
+</body>
+</html>
